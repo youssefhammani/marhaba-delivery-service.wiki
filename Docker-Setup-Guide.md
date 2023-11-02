@@ -93,6 +93,59 @@ Learn to manage Docker and your project efficiently:
 
 - Check logs using docker logs `<container-id>` for debugging and issue resolution.
 
+## Docker Compose Configuration
+
+### 1. Create a docker-compose.ymal file
+
+* **Orchestrating Services :** Use a docker-compose.yml file to manage the interaction between frontend and backend services. Define service configurations for both components.
+
+```Dockerfile
+version: '3.7'  # Docker Compose version used
+
+services:
+  server:
+    build:
+      context: ./marhaba-delivery-service  # The context for building the server container
+      dockerfile: Dockerfile  # The Dockerfile for the server container
+    container_name: your-container-name  # Name for the server container
+    command: npm start  # Command to start the server
+    volumes:
+      - ./your-folder-name/:/src/server  # Volume mapping for the server application
+    ports:
+      - "3000:3000"  # Port mapping for the server application
+    env_file: ./your-folder-name/.env  # .env file for environment variables
+    environment:
+      - NODE_ENV=development  # Set the NODE_ENV environment variable
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:3000" ]  # Health check command for the server
+      interval: 1m30s  # Interval for health checks
+      timeout: 10s  # Timeout for health checks
+      retries: 3  # Number of retries for health checks
+    networks:
+      - app-network  # Connect the container to the app-network
+
+  client:
+    build:
+      context: ./your-folder-name  # The context for building the client container
+      dockerfile: Dockerfile  # The Dockerfile for the client container
+    container_name: your-container-name  # Name for the client container
+    command: npm run dev  # Command to start the client
+    volumes:
+      - ./your-folder-name/:/src/App  # Volume mapping for the client application
+    depends_on:
+      - server  # Ensure the server container is running before starting the client
+    ports:
+      - "4000:4000"  # Port mapping for the client application
+    networks:
+      - app-network  # Connect the container to the app-network
+
+volumes:
+  data-volume:  # Define a named volume for data storage (not currently used)
+
+networks:
+  app-network:  # Define a custom network for the containers to communicate
+```
+
 ## Docker CLI Commands
 
 ### Build an image from a Dockerfile
