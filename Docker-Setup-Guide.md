@@ -99,7 +99,7 @@ Learn to manage Docker and your project efficiently:
 
 * **Orchestrating Services :** Use a docker-compose.yml file to manage the interaction between frontend and backend services. Define service configurations for both components.
 
-```Dockerfile
+```bash
 version: '3.7'  # Docker Compose version used
 
 services:
