@@ -38,3 +38,16 @@ This API requires user authentication via JSON Web Tokens (JWT). To access prote
 | POST   | `/api/role`             | Add new role                  | - Role details         | - Created role details          | ***Admin***    |
 | PATCH  | `/api/role/:id/edit`    | Edit name of an existing role | - Updated role details | - Updated role details          | ***Admin***    |
 | DELETE | `/api/role/:id/remove`  | Remove an existing role       | - None                 | - Deletion confirmation message | ***Admin***    |
+
+
+## Error Handling
+
+- This API handles errors and provides appropriate error messages in JSON format. Please refer to the API documentation for specific error responses for each endpoint.
+
+## Testing
+
+- For testing purposes, you can use the provided test cases and use tools like Postman or cURL to interact with the API endpoints.
+
+<br>
+
+> For any questions or issues related to this API, please [contact the project maintainers](mailto:yhammani.student@gmail.com).
